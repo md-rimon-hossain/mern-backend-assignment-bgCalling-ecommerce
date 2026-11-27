@@ -15,6 +15,7 @@ export default {
   jwt_refresh_expires_in: process.env.JWT_REFRESH_EXPIRES_IN || "30d",
   max_file_size: Number(process.env.MAX_FILE_SIZE) || 5242880, // 5MB
   upload_dir: process.env.UPLOAD_DIR || "uploads",
+
   email_host: process.env.EMAIL_HOST,
   email_port: Number(process.env.EMAIL_PORT) || 587,
   email_user: process.env.EMAIL_USER,

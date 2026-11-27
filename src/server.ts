@@ -21,7 +21,7 @@ async function startServer() {
 
     // Start server
     server = app.listen(config.port, () => {
-      logger.info(`🚀 Ecommerce API Server is running on port ${config.port}`, "rimon", "rimon");
+      logger.info(`🚀 Ecommerce API Server is running on port ${config.port}`);
       logger.info(`🌍 Environment: ${config.node_env}`);
     });
   } catch (error) {
@@ -29,6 +29,7 @@ async function startServer() {
     process.exit(1);
   }
 }
+
 
 
 // Handle unhandled promise rejections

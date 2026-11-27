@@ -17,6 +17,10 @@ export const authenticate = async (
 
     const decoded = jwtUtils.verifyAccessToken(token);
 
+    if (!decoded) {
+      return next(new AppError("Invalid token", 401));
+    }
+
     // We'll add email from the user lookup in the service layer
     req.user = {
       userId: decoded.userId,
@@ -41,7 +45,6 @@ export const authorize = (...roles: UserRole[]) => {
         new AppError("Access denied. Insufficient permissions.", 403),
       );
     }
-
     next();
   };
 };
